@@ -14,6 +14,9 @@ Take one thick slice of white bread. Melt a generous knob of butter in a small p
 
 
 def main():
+    # Gate: the entry must be 1-600 characters of non-whitespace UTF-8.
+    if not 1 <= len(RECIPE) <= 600 or not RECIPE.strip():
+        raise SystemExit("recipe out of gate bounds: %d chars" % len(RECIPE))
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
